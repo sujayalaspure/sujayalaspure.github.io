@@ -9,7 +9,7 @@
     <meta property="og:title" content="Get the link | @heysujayy" />
     <meta property="og:description" content="Paste the post, follow @heysujayy and get the link." />
     <meta property="og:image" content="https://sujayalaspure.github.io/links/images/cover.jpg" />
-    <meta name="theme-color" content="#f0f0f0" />
+    <meta name="theme-color" content="#e8f2ff" />
     <link rel="icon" href="/favicon/favicon.ico" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" />
@@ -20,9 +20,22 @@
       }
       body {
         padding: 32px 12px;
-        background: #f0f0f0;
+        background: #e8f2ff;
         color: #000;
         font: 400 16px/1.4 "Hanken Grotesk", system-ui, sans-serif;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(at 50% 30%, #f8fbff, #e8f2ff 61%, #deecff);
+      }
+      body::after {
+        background: radial-gradient(rgba(110, 155, 215, 0.45) 0.85px, transparent 1px) 0 0 / 22px 22px;
+        -webkit-mask-image: radial-gradient(transparent 18%, rgba(0, 0, 0, 0.6) 80%);
+        mask-image: radial-gradient(transparent 18%, rgba(0, 0, 0, 0.6) 80%);
       }
       a {
         color: inherit;
@@ -34,6 +47,14 @@
         max-width: 480px;
         margin: 0 auto;
         text-align: center;
+      }
+      .banner {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1400 / 620;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 16px;
       }
       .art {
         position: relative;
@@ -185,7 +206,7 @@
   <body>
     <main class="page">
       <div class="art">
-        <img src="../images/helmet.webp" alt="" width="560" height="532" />
+        <img id="art" src="../images/helmet.webp" alt="" width="560" height="532" />
         <svg viewBox="0 0 220 142" aria-hidden="true">
           <path d="M18 62q2 12 12 14q-10 2-12 14q-2-12-12-14q10-2 12-14z" />
           <path d="M34 46q1 6 6 7q-5 1-6 7q-1-6-6-7q5-1 6-7z" opacity=".5" />
@@ -196,7 +217,7 @@
       <h1>Paste the post.<br /><span id="heading">Get the link.</span></h1>
 
       <section class="card" id="unlock" hidden>
-        <p class="muted" id="guide" role="status"></p>
+        <p class="muted">Free downloads by <a href="https://www.instagram.com/heysujayy" target="_blank" rel="noopener">@heySujayy</a></p>
 
         <div class="step" id="post-step">
           <label class="heading" for="post"><span class="number" aria-hidden="true">1</span>Paste a link to @heysujayy post</label>
@@ -213,6 +234,7 @@
         </div>
 
         <div class="result">
+          <img class="banner" id="banner" alt="" hidden />
           <h2 id="title"></h2>
           <a class="button" id="open" role="link" aria-disabled="true">Open link</a>
         </div>
@@ -266,13 +288,6 @@
           $(step).querySelector(".number").textContent = done ? "✓" : number
         }
         $("follow").textContent = followed ? "@heysujayy on Instagram" : "Follow @heysujayy"
-        $("guide").textContent = ready
-          ? "Your link is ready."
-          : posted
-          ? "Follow @heysujayy, then come back here."
-          : followed
-          ? "Paste a link to @heysujayy post."
-          : "Complete both steps to unlock the link."
         if (ready) $("open").href = link.url
         else $("open").removeAttribute("href")
         $("open").setAttribute("aria-disabled", !ready)
@@ -286,6 +301,12 @@
       if (link) {
         $("title").textContent = link.title
         if (link.heading) $("heading").textContent = link.heading
+        if (["route", "itinerary"].includes(link.type)) $("art").src = "../images/" + link.type + ".webp"
+        if (link.banner) {
+          $("banner").onerror = () => ($("banner").hidden = true)
+          $("banner").src = "../images/" + link.banner
+          $("banner").hidden = false
+        }
         $("post").value = read(postKey) || ""
         $("post").addEventListener("input", (event) => update(event.inputType === "insertFromPaste"))
         $("post").addEventListener("change", () => update(true))
