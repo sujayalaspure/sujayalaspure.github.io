@@ -63,6 +63,9 @@ const LINKS = {
 // url      where it opens
 // heading  optional second line of the big heading, like "Get the route."
 //          Leave it out to show "Get the link."
+// type     optional 3D picture at the top: "route" (map) or "itinerary" (planner)
+//          Leave it out to show the helmet.
+// banner   optional wide picture shown above the title, from the images folder
 const LOCKED_LINKS = {
   "youtube": {
     title: "My YouTube channel",
