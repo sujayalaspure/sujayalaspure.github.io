@@ -27,13 +27,13 @@ const LINKS = {
       title: "This is going to be fun",
       url: "https://www.instagram.com/reel/DfPlU4OPXW1/",
       image: "reel-fun-ride.jpg",
-      views: "1.2M",
+      views: "2.25M",
     },
     {
       title: "How it's done on the Himalayan 450",
       url: "https://www.instagram.com/reel/DQlimG4EqwS/",
       image: "reel-himalayan-450.jpg",
-      views: "220K",
+      views: "547K",
     },
     {
       title: "Taking the roads less travelled",
