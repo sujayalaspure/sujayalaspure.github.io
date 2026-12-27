@@ -6,7 +6,7 @@
 //
 // title     the text people see
 // subtitle  optional smaller line under the title
-// url       where it opens (for a PDF saved in this folder, just its name: "tawang.pdf")
+// url       where it opens (for a page or PDF in the itinerary folder: "itinerary/tawang.pdf")
 // image     optional small picture, just its file name; save it in the images folder
 // banner    optional wide picture shown above the title, also in the images folder
 const LINKS = {
@@ -82,7 +82,14 @@ const LINKS = {
   ],
 
   // Shows "coming soon" while this is empty.
-  itinerary: [],
+  itinerary: [
+    {
+      title: "Long Way East",
+      subtitle: "24 days, 5,000+ km, Guwahati to Guwahati",
+      url: "itinerary/long-way-east.html",
+      image: "long-way-east.jpg",
+    },
+  ],
 }
 
 // Links people unlock at /links/get/?id=NAME (paste a post, then follow).
