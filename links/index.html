@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sujay Alaspure (@heysujayy) | Solo bike travel</title>
+    <meta name="description" content="Solo bike travel across the Himalayas, North East and India. My links, gear and itineraries." />
+    <meta property="og:title" content="Sujay Alaspure (@heysujayy) | Solo bike travel" />
+    <meta property="og:description" content="My links, gear and itineraries." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sujayalaspure.github.io/links/" />
+    <meta property="og:image" content="https://sujayalaspure.github.io/links/images/cover.jpg" />
+    <meta name="theme-color" content="#f0f0f0" />
+    <link rel="icon" href="/favicon/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" />
+    <style>
+      :root {
+        --bg: #f0f0f0;
+        --ink: #000;
+        --muted: #5f5f5f;
+        --tint: #f4f4f4;
+        --line: #e3e3e3;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 16px/1.4 "Hanken Grotesk", system-ui, sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .page {
+        max-width: 600px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .avatar {
+        width: 168px;
+        height: 168px;
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.2;
+      }
+      .handle {
+        margin-top: 2px;
+        font-weight: 500;
+      }
+      .bio {
+        margin: 10px 0 20px;
+        color: var(--muted);
+      }
+      @media (min-width: 560px) {
+        .hero {
+          flex-direction: row;
+          gap: 28px;
+          padding: 40px 32px;
+          text-align: left;
+        }
+        .avatar {
+          flex: none;
+        }
+      }
+      .tabs {
+        display: flex;
+        padding: 6px;
+      }
+      .tabs button {
+        flex: 1;
+        min-height: 46px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .tabs [aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      main {
+        padding: 12px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 74px;
+        padding: 10px 14px 10px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      .row + .row {
+        margin-top: 10px;
+      }
+      .row img {
+        flex: none;
+        border-radius: 7px;
+      }
+      .with-banner {
+        flex-wrap: wrap;
+        padding: 0 14px 10px 10px;
+        overflow: hidden;
+      }
+      .with-banner .banner {
+        flex: 0 0 calc(100% + 24px);
+        height: auto;
+        min-width: 0;
+        aspect-ratio: 1400 / 620;
+        margin: 0 -14px 0 -10px;
+        border-radius: 0;
+        object-fit: cover;
+      }
+      .row::after {
+        content: "›";
+        content: "›" / "";
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 24px;
+      }
+      .note,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+        text-align: center;
+      }
+      .note {
+        padding: 32px 16px;
+      }
+      footer {
+        padding: 0 0 32px;
+      }
+      .message {
+        display: inline-block;
+        padding: 13px 28px;
+        border-radius: 6px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+      }
+      .message,
+      .row,
+      .tabs button {
+        /* Hidden until hover, where it starts black and fades to the grey ring. */
+        outline: 3px none #000;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      .message:hover,
+      .message:active,
+      .row:hover,
+      .row:active,
+      .tabs button:hover {
+        outline: 5px solid rgba(192, 192, 192, 0.384);
+        transition: outline 0.3s, background-color 0.3s, color 0.3s;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink) !important;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .card,
+        section {
+          animation: rise 0.4s ease-out backwards;
+        }
+        .tabs {
+          animation-delay: 0.08s;
+        }
+        main {
+          animation-delay: 0.16s;
+        }
+        @keyframes rise {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="card hero">
+        <img class="avatar" src="images/avatar.jpg" alt="Illustration of Sujay in a motorcycle helmet" />
+        <div>
+          <h1>Sujay Alaspure</h1>
+          <p class="handle">@heysujayy</p>
+          <p class="bio">Solo Bike Travel | India Himalayas • North East • India • Hidden Roads Routes Cost and mistakes 👇 Yuuuuhhuuuu 🤠</p>
+          <a class="message" href="https://ig.me/m/heysujayy">Contact me</a>
+        </div>
+      </header>
+
+      <nav class="card tabs" aria-label="Sections">
+        <button type="button" data-tab="home" aria-pressed="false">Home</button>
+        <button type="button" data-tab="shop" aria-pressed="true">Shop</button>
+        <button type="button" data-tab="itinerary" aria-pressed="false">Itinerary</button>
+      </nav>
+
+      <!-- The links come from links.js -->
+      <main class="card">
+        <section id="panel-home" aria-label="Home" hidden></section>
+        <section id="panel-shop" aria-label="Shop">
+          <p class="note" style="padding: 14px 0 4px">As an Amazon Associate I earn from qualifying purchases.</p>
+        </section>
+        <section id="panel-itinerary" aria-label="Itinerary" hidden></section>
+      </main>
+
+      <footer>
+        © Sujay Alaspure
+      </footer>
+    </div>
+
+    <script src="links.js"></script>
+    <script>
+      const picture = (src, className, size) => {
+        const img = new Image()
+        if (size) img.width = img.height = size
+        img.className = className
+        img.alt = ""
+        img.src = "images/" + src
+        return img
+      }
+      const row = ({title, url, image, banner}, tab) => {
+        const a = document.createElement("a")
+        a.className = banner ? "row with-banner" : "row"
+        a.href = url
+        if (tab === "shop") a.rel = "sponsored"
+        if (banner) a.append(picture(banner, "banner"))
+        if (image) a.append(picture(image, "", 52))
+        a.append(title)
+        return a
+      }
+      const note = (text) => {
+        const p = document.createElement("p")
+        p.className = "note"
+        p.textContent = text
+        return p
+      }
+      // LINKS is missing when links.js has a typo or did not load.
+      const links = typeof LINKS === "undefined" ? null : LINKS
+      for (const tab of ["home", "shop", "itinerary"]) {
+        const rows = ((links && links[tab]) || []).map((item) => row(item, tab))
+        if (!rows.length) rows.push(note(links ? "Coming soon." : "Links could not be loaded."))
+        document.getElementById("panel-" + tab).prepend(...rows)
+      }
+
+      const tabs = [...document.querySelectorAll("[data-tab]")]
+      const show = (name) =>
+        tabs.forEach((tab) => {
+          const active = tab.dataset.tab === name
+          tab.setAttribute("aria-pressed", active)
+          document.getElementById("panel-" + tab.dataset.tab).hidden = !active
+        })
+      const showFromHash = () => {
+        const name = location.hash.slice(1)
+        show(tabs.some((tab) => tab.dataset.tab === name) ? name : "shop")
+      }
+      tabs.forEach((tab) =>
+        tab.addEventListener("click", () => {
+          history.replaceState(null, "", "#" + tab.dataset.tab)
+          show(tab.dataset.tab)
+        })
+      )
+      addEventListener("hashchange", showFromHash)
+      showFromHash()
+    </script>
+  </body>
+</html>

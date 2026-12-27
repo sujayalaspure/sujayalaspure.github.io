@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Get the link | @heysujayy</title>
+    <meta name="description" content="Paste the post, follow @heysujayy and get the link." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Get the link | @heysujayy" />
+    <meta property="og:description" content="Paste the post, follow @heysujayy and get the link." />
+    <meta property="og:image" content="https://sujayalaspure.github.io/links/images/cover.jpg" />
+    <meta name="theme-color" content="#f0f0f0" />
+    <link rel="icon" href="/favicon/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        padding: 32px 12px;
+        background: #f0f0f0;
+        color: #000;
+        font: 400 16px/1.4 "Hanken Grotesk", system-ui, sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .page {
+        max-width: 480px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .art {
+        position: relative;
+        width: 220px;
+        margin: 0 auto;
+      }
+      .art img {
+        display: block;
+        width: 150px;
+        height: auto;
+        margin: 0 auto;
+        filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.22));
+      }
+      .art svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: #f59a23;
+      }
+      h1 {
+        margin-top: 28px;
+        font-size: 40px;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        color: #767676;
+      }
+      .muted {
+        color: #5f5f5f;
+      }
+      .card {
+        margin: 24px 0 20px;
+        padding: 24px 20px;
+        background: #fff;
+        border-radius: 12px;
+      }
+      .step {
+        margin-top: 24px;
+        text-align: left;
+      }
+      .heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .number {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #ececec;
+        font-size: 14px;
+        line-height: 26px;
+        text-align: center;
+      }
+      .done .number {
+        background: #000;
+        color: #fff;
+      }
+      .field {
+        display: flex;
+        border: 1px solid #8a8a8a;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .field:focus-within {
+        outline: 2px solid #000;
+      }
+      .field input {
+        flex: 1;
+        min-width: 0;
+        height: 52px;
+        padding: 0 14px;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+      }
+      .field button {
+        padding: 0 16px;
+        border: 0;
+        border-left: 1px solid #e3e3e3;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      #hint {
+        color: #b3261e;
+        font-size: 14px;
+      }
+      #hint:not(:empty) {
+        margin-top: 8px;
+      }
+      .button {
+        display: block;
+        padding: 15px;
+        border: 1px solid #000;
+        border-radius: 10px;
+        background: #000;
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+      .done .button {
+        background: #fff;
+        color: #000;
+      }
+      .button:not([href]) {
+        border-color: #ececec;
+        background: #ececec;
+        color: #6b6b6b;
+        cursor: not-allowed;
+      }
+      .result {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #e3e3e3;
+      }
+      .result h2 {
+        margin-bottom: 12px;
+        font-size: 18px;
+      }
+      /* Same hover as the links page: starts black and fades to a grey ring. */
+      .button[href] {
+        outline: 3px none #000;
+      }
+      .button[href]:hover {
+        outline: 5px solid rgba(192, 192, 192, 0.384);
+        transition: outline 0.3s;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #000 !important;
+        outline-offset: 2px;
+      }
+      .field button:focus-visible {
+        outline-offset: -4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="art">
+        <img src="../images/helmet.webp" alt="" width="560" height="532" />
+        <svg viewBox="0 0 220 142" aria-hidden="true">
+          <path d="M18 62q2 12 12 14q-10 2-12 14q-2-12-12-14q10-2 12-14z" />
+          <path d="M34 46q1 6 6 7q-5 1-6 7q-1-6-6-7q5-1 6-7z" opacity=".5" />
+          <path d="M202 86q2 10 10 12q-8 2-10 12q-2-10-10-12q8-2 10-12z" />
+          <path d="M192 114q1 5 5 6q-4 1-5 6q-1-5-5-6q4-1 5-6z" opacity=".5" />
+        </svg>
+      </div>
+      <h1>Paste the post.<br /><span id="heading">Get the link.</span></h1>
+
+      <section class="card" id="unlock" hidden>
+        <p class="muted" id="guide" role="status"></p>
+
+        <div class="step" id="post-step">
+          <label class="heading" for="post"><span class="number" aria-hidden="true">1</span>Paste a link to @heysujayy post</label>
+          <div class="field">
+            <input id="post" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Post or reel link" aria-describedby="hint" />
+            <button type="button" id="paste">Paste</button>
+          </div>
+          <p id="hint" role="alert"></p>
+        </div>
+
+        <div class="step" id="follow-step">
+          <h2 class="heading"><span class="number" aria-hidden="true">2</span>Follow me, then return here</h2>
+          <a class="button" id="follow" href="https://www.instagram.com/heysujayy" target="_blank" rel="noopener">Follow @heysujayy</a>
+        </div>
+
+        <div class="result">
+          <h2 id="title"></h2>
+          <a class="button" id="open" role="link" aria-disabled="true">Open link</a>
+        </div>
+      </section>
+
+      <section class="card" id="missing" hidden>
+        <p>This link doesn't exist or has been removed.</p>
+      </section>
+    </main>
+
+    <script src="../links.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const id = (new URLSearchParams(location.search).get("id") || "").trim().toLowerCase()
+      const locked = typeof LOCKED_LINKS === "undefined" ? {} : LOCKED_LINKS
+      const link = Object.prototype.hasOwnProperty.call(locked, id) ? locked[id] : null
+
+      // shortcut: most Instagram links don't name their owner, so another account's post is refused
+      // only when its link includes a username. Checking every post needs Instagram's API and a server.
+      const isMyPost = (value) => {
+        const match = value.trim().match(/^(?:https?:\/\/)?(?:(?:www|m)\.)?instagram\.com\/(?:([\w.]+)\/)?(?:p|reel|reels|tv|share)\/[\w-]+\/?(?:[?#]\S*)?$/i)
+        return Boolean(match) && (!match[1] || ["heysujayy", "share"].includes(match[1].toLowerCase()))
+      }
+
+      // Progress is kept because following can take people out of this page. Private browsing may block storage.
+      const read = (key) => {
+        try {
+          return localStorage.getItem(key)
+        } catch {
+          return null
+        }
+      }
+      const save = (key, value) => {
+        try {
+          localStorage.setItem(key, value)
+        } catch {}
+      }
+
+      const postKey = "heysujayy:post:" + id
+      const followKey = "heysujayy:followed"
+      let followed = read(followKey) === "1"
+
+      const render = (showError) => {
+        const posted = isMyPost($("post").value)
+        const ready = posted && followed
+        const wrong = showError && !posted && $("post").value.trim() !== ""
+        $("post").setAttribute("aria-invalid", wrong)
+        $("hint").textContent = wrong ? "Use a link to a post or reel by @heysujayy on Instagram." : ""
+        for (const [step, done, number] of [["post-step", posted, 1], ["follow-step", followed, 2]]) {
+          $(step).classList.toggle("done", done)
+          $(step).querySelector(".number").textContent = done ? "✓" : number
+        }
+        $("follow").textContent = followed ? "@heysujayy on Instagram" : "Follow @heysujayy"
+        $("guide").textContent = ready
+          ? "Your link is ready."
+          : posted
+          ? "Follow @heysujayy, then come back here."
+          : followed
+          ? "Paste a link to @heysujayy post."
+          : "Complete both steps to unlock the link."
+        if (ready) $("open").href = link.url
+        else $("open").removeAttribute("href")
+        $("open").setAttribute("aria-disabled", !ready)
+      }
+
+      const update = (showError) => {
+        if (isMyPost($("post").value)) save(postKey, $("post").value.trim())
+        render(showError)
+      }
+
+      if (link) {
+        $("title").textContent = link.title
+        if (link.heading) $("heading").textContent = link.heading
+        $("post").value = read(postKey) || ""
+        $("post").addEventListener("input", (event) => update(event.inputType === "insertFromPaste"))
+        $("post").addEventListener("change", () => update(true))
+        $("paste").addEventListener("click", async () => {
+          try {
+            $("post").value = await navigator.clipboard.readText()
+            update(true)
+          } catch {
+            $("post").focus()
+            $("hint").textContent = "Press and hold the box above to paste your link."
+          }
+        })
+        $("follow").addEventListener("click", () => {
+          followed = true
+          save(followKey, "1")
+          render(true)
+        })
+        render(false)
+      }
+      $(link ? "unlock" : "missing").hidden = false
+    </script>
+  </body>
+</html>
