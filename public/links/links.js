@@ -17,6 +17,12 @@ const LINKS = {
       image: "instagram.svg",
       banner: "cover.jpg",
     },
+    {
+      title: "App I use to sort my photos",
+      subtitle: "Postcard, a free Mac app I built",
+      url: "/#/case/postcard",
+      image: "postcard.png",
+    },
   ],
 
   // Grid of posts on Home, three in a row.
