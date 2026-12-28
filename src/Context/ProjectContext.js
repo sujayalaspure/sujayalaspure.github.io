@@ -8,12 +8,9 @@ export function useProject() {
 export default function ProjectProvider({ children }) {
   const [scrolled, setScrolled] = useState(0);
   function getProject(slug) {
-    return projects.find(
-      (project) =>
-        project.slug === slug ||
-        (project.slug === "travel-location-extractor" &&
-          (slug === "year-recap" || slug === "travel-recap"))
-    );
+    // Old links to the app's first case study open Postcard.
+    const current = ["travel-location-extractor", "year-recap", "travel-recap"].includes(slug) ? "postcard" : slug;
+    return projects.find((project) => project.slug === current);
   }
 
   const updateThrottled = throttle((e) => {

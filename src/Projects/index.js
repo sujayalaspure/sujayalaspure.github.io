@@ -3,23 +3,21 @@ import cryptoBanner from "./Cryptoverse/banner.webp"
 import keepBanner from "./Keeper/keep-banner.webp"
 import ScratchAppThumb from "./scratch-app/Scratch-app-thumbnail.webp"
 import {GodrejInnardAssets, GodrejInnardStructure} from "./godrej-innard"
-import {
-  TravelLocationExtractorAssets,
-  travelLocationExtractorStructure,
-} from "./travel-location-extractor" 
+import {PostcardAssets, postcardStructure} from "./postcard"
+
 const projects = [
   {
     isFeatured: true,
-    thumbnail: TravelLocationExtractorAssets.banner,
-    title: "Travel Location Extractor",
-    slug: "travel-location-extractor",
-    description: `A native macOS app to relive your journeys, track your routes, and turn 4+ TB of photos and 4K drone footage into an interactive travel atlas with animated trip playback and print-ready year recap posters.`,
-    tags: ["macOS App", "Interactive Maps", "Trip Playback", "Travel Posters", "Offline Drives"],
-    githubLink: "",
+    thumbnail: PostcardAssets.banner,
+    title: "Postcard",
+    slug: "postcard",
+    description: `A Mac app that finds any photo or video you can describe, even the second it happens in a clip, and shows where you took it. Everything runs on your Mac.`,
+    tags: ["macOS", "SwiftUI", "On-device AI", "SQLite", "MapKit"],
+    githubLink: "https://github.com/sujayalaspure/Postcard",
     externalLink: "",
-    data: travelLocationExtractorStructure,
+    data: postcardStructure,
     case: true,
-    logo: TravelLocationExtractorAssets.logo,
+    logo: PostcardAssets.logo,
     madeAt: "Personal Project",
   },
   {

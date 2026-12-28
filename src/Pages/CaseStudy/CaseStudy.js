@@ -11,8 +11,6 @@ import {CaseFooter, CaseStudyContainer} from "./style"
 import Fullimage from "./Fullimage"
 import UseCasesScenarios from "./UseCasesScenarios"
 import Screenshots from "./Screenshots"
-import FeatureFlow from "./FeatureFlow"
-import DesktopGallery from "./DesktopGallery"
 
 export default function CaseStudy() {
   const [project, setProject] = useState(null)
@@ -46,10 +44,6 @@ export default function CaseStudy() {
         return <UseCasesScenarios key={index} {...value} />
       case "screenshots":
         return <Screenshots key={index} {...value} />
-      case "featureFlow":
-        return <FeatureFlow key={index} {...value} />
-      case "desktopGallery":
-        return <DesktopGallery key={index} {...value} />
       case "custom":
         return <React.Fragment key={index}>{value?.component}</React.Fragment>
 
