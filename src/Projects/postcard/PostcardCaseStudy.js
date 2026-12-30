@@ -53,10 +53,10 @@ const searches = [
 ]
 
 const numbers = [
-  ["33,429", "photos and videos indexed"],
-  ["110,979", "video frames and photos searchable by description"],
-  ["32,237", "written descriptions, made on the Mac"],
-  ["522", "places on the map"],
+  ["Terabytes", "of trip photos and videos"],
+  ["100,000+", "video frames and photos searchable by description"],
+  ["30,000+", "written descriptions, made on the Mac"],
+  ["500+", "places on the map"],
 ]
 
 const decisions = [
@@ -170,7 +170,6 @@ function PostcardCaseStudy() {
             </div>
           ))}
         </Numbers>
-        <Small>Counted in December 2026, across three external drives and two folders on my Mac.</Small>
       </Section>
 
       <Section bg={C.paper} light>
@@ -199,7 +198,7 @@ function PostcardCaseStudy() {
           </p>
           <h2>What still isn't good enough</h2>
           <p>
-            About 3% of my files, 990 of them, failed visual indexing. Finding your own things works on photos but not
+            A small share of my files failed visual indexing. Finding your own things works on photos but not
             videos yet. And I planned a move to a newer search model, MobileCLIP2, but my library still runs on the
             original.
           </p>
