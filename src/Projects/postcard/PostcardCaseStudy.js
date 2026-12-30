@@ -52,6 +52,33 @@ const searches = [
   },
 ]
 
+const models = [
+  {
+    name: "MobileCLIP",
+    job: "Sees it",
+    output: "0.02, -0.11, 0.07 … 512 numbers",
+    why: "Turns each frame into numbers that can be compared with your words. It has to run on every frame, so I picked the smallest version, about 110 MB. It ships inside the app.",
+  },
+  {
+    name: "Qwen3-VL 4B",
+    job: "Describes it",
+    output: "A wave breaks near a small sailboat at sunset.",
+    why: "MobileCLIP can match a beach but can't say what is happening there. This vision language model can. It gets a collage of timestamped frames instead of the whole video. The 4-bit version is about 3 GB and runs on MLX.",
+  },
+  {
+    name: "Whisper large-v3-turbo",
+    job: "Listens to the words",
+    output: "Arre, look at that one!",
+    why: "Transcribes speech, so a clip can be found by what I said in it. I talk in English, Hindi and a mix of both, so an English-only model wouldn't do.",
+  },
+  {
+    name: "Apple Vision and SoundAnalysis",
+    job: "Tags the rest",
+    output: "beach, boat, ocean waves, wind",
+    why: "Labels scenes, reads signs and names sounds. Both are built into macOS, so there is nothing to download.",
+  },
+]
+
 const numbers = [
   ["Terabytes", "of trip photos and videos"],
   ["100,000+", "video frames and photos searchable by description"],
@@ -161,6 +188,44 @@ function PostcardCaseStudy() {
       </Section>
 
       <Section bg={C.night}>
+        <h2>How AI reads one clip</h2>
+        <p>
+          Every model runs on the Mac, and they all had to fit on my 18 GB laptop. Here is VID_0193.MOV going through, with
+          an example of what each one adds.
+        </p>
+        <Flow>
+          <Step>
+            <h3>Scan</h3>
+            <p>
+              Read the date and location from the file. Then take a frame about every two seconds and drop the
+              near-repeats.
+            </p>
+          </Step>
+          {models.map(({name, job, output, why}) => (
+            <ModelStep key={name}>
+              <div>
+                <h3>{job}</h3>
+                <p>{name}</p>
+              </div>
+              <Output>{output}</Output>
+              <p>{why}</p>
+            </ModelStep>
+          ))}
+          <Step>
+            <h3>Save</h3>
+            <p>Everything goes into one SQLite file, and the large models unload.</p>
+          </Step>
+          <Step>
+            <h3>Search</h3>
+            <p>
+              Your words are checked two ways, against the text and against the pictures. The two scores are blended into
+              one list, 55% text and 45% picture, so a clip can be found by what it shows, what was said or how it sounds.
+            </p>
+          </Step>
+        </Flow>
+      </Section>
+
+      <Section bg={C.deep}>
         <h2>What it knows about my own library</h2>
         <Numbers>
           {numbers.map(([value, label]) => (
@@ -429,6 +494,69 @@ const Answer = styled.div`
   /* Holds the longest answer so the page doesn't jump between searches. */
   @media (min-width: 900px) {
     min-height: 15rem;
+  }
+`
+
+const Flow = styled.ol`
+  list-style: none;
+  margin-top: 3.5rem;
+  border-left: 2px solid ${C.clay};
+`
+
+const Step = styled.li`
+  position: relative;
+  display: block;
+  padding-left: clamp(1.5rem, 4vw, 3rem);
+
+  &:not(:first-child) {
+    margin-top: 3rem;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 0.4rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: ${C.clay};
+  }
+  h3 {
+    margin-bottom: 0.4rem;
+  }
+`
+
+const ModelStep = styled(Step)`
+  display: grid;
+  gap: 1rem 3rem;
+
+  &::before {
+    background: ${C.sunset};
+    box-shadow: 0 0 0 6px rgba(249, 181, 114, 0.25);
+  }
+  h3 {
+    color: ${C.sunset};
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    line-height: 1.1;
+  }
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 1.6fr;
+
+    > :first-child {
+      grid-row: span 2;
+    }
+  }
+`
+
+const Output = styled.p`
+  && {
+    justify-self: start;
+    background: ${C.paper};
+    color: ${C.night};
+    font-weight: 500;
+    line-height: 1.45;
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
   }
 `
 
